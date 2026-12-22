@@ -42,6 +42,37 @@
     }
 
     /* Encabezado editorial */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .back-link:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .back-link:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.6rem;
+    }
     .hero {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -407,40 +438,16 @@
       border-bottom: 1px solid var(--border);
       padding-bottom: 0.5rem;
     }
-    .notes-area {
-      width: 100%;
-      min-height: 110px;
-      padding: 0.7rem 0.85rem;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.9rem;
-      color: var(--ink);
-      background: var(--bg);
-      resize: vertical;
-      margin-top: 0.4rem;
-    }
-    .save-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      margin-top: 0.5rem;
-      font-size: 0.84rem;
-      color: var(--ink-muted);
-    }
-    .save-msg {
-      color: var(--accent);
-      font-weight: 600;
-      min-height: 1.1rem;
-    }
+
   </style>
 </head>
 <body>
   <main class="wrap">
     <header class="hero">
-      <span class="kicker">3.5 · Curiosidades y otros temas de interés</span>
+      <div class="hero-top">
+        <span class="kicker" style="margin-bottom:0;">3.5 · Curiosidades y otros temas de interés</span>
+        <a href="../../index.html" class="back-link">← Volver al índice</a>
+      </div>
       <h1>Modelado web de una casa LEGO construida en familia</h1>
       <p class="subtitle">
         Exploración interactiva en 3D que documenta, pieza por pieza, cómo fue creciendo una construcción real hecha con LEGO en casa.
@@ -724,33 +731,25 @@
       </div>
     </section>
 
-    <!-- BLOQUE FINAL OBLIGATORIO: FUENTES, ALCANCE Y REVISIÓN -->
+    <!-- BLOQUE FINAL: FUENTES Y ALCANCE -->
     <section class="sources-block" aria-labelledby="fuentes-titulo">
       <h2 id="fuentes-titulo">Fuentes, Alcance y Revisión</h2>
-      <div class="grid grid-2">
-        <div>
-          <p style="font-size:0.9rem;margin:0 0 0.5rem;"><strong>Fuente base del proyecto:</strong></p>
-          <p style="font-size:0.86rem;color:var(--ink-muted);margin:0;">
-            Observación directa de una construcción física familiar realizada con piezas LEGO y documentada de forma general como curiosidad de modelado web interactivo.
-          </p>
-          <p style="font-size:0.86rem;color:var(--ink-muted);margin:0.75rem 0 0;">
-            <strong>Alcance:</strong> Reconstrucción digital recreativa de los distintos espacios y ampliaciones de la casa sobre una superficie de madera despejada en 360°, sin datos externos ni cifras inventadas.
-          </p>
-          <p style="font-size:0.86rem;color:var(--ink-muted);margin:0.45rem 0 0;">
-            <strong>Ruta prevista en el Jardín Digital:</strong> <code>analisis/3-5-curiosidades-historia-datos/20261222_lego_gabm.html</code>
-          </p>
-          <p style="font-size:0.86rem;color:var(--ink-muted);margin:0.45rem 0 0;">
-            <strong>Fecha de elaboración:</strong> 22 de diciembre de 2026.
-          </p>
-        </div>
-
-        <div>
-          <label for="human-notes" style="font-size:0.9rem;font-weight:700;display:block;">Notas de revisión humana (editable):</label>
-          <textarea id="human-notes" class="notes-area" placeholder="Escribe aquí observaciones, ajustes de color/posición o próximas ampliaciones de la casa LEGO..."></textarea>
-          <div class="save-row">
-            <button type="button" id="btn-save-notes" class="ctrl-btn">Guardar notas en este navegador</button>
-            <span id="save-msg" class="save-msg" aria-live="polite"></span>
-          </div>
+      <div>
+        <p style="font-size:0.9rem;margin:0 0 0.5rem;"><strong>Fuente base del proyecto:</strong></p>
+        <p style="font-size:0.86rem;color:var(--ink-muted);margin:0;">
+          Observación directa de una construcción física familiar realizada con piezas LEGO y documentada de forma general como curiosidad de modelado web interactivo.
+        </p>
+        <p style="font-size:0.86rem;color:var(--ink-muted);margin:0.75rem 0 0;">
+          <strong>Alcance:</strong> Reconstrucción digital recreativa de los distintos espacios y ampliaciones de la casa sobre una superficie de madera despejada en 360°, sin datos externos ni cifras inventadas.
+        </p>
+        <p style="font-size:0.86rem;color:var(--ink-muted);margin:0.45rem 0 0;">
+          <strong>Ruta prevista en el Jardín Digital:</strong> <code>analisis/3-5-curiosidades-historia-datos/20261222_lego_gabm.html</code>
+        </p>
+        <p style="font-size:0.86rem;color:var(--ink-muted);margin:0.45rem 0 0;">
+          <strong>Fecha de elaboración:</strong> 22 de diciembre de 2026.
+        </p>
+        <div style="margin-top:1rem;">
+          <a href="../../index.html" class="back-link">← Volver al índice</a>
         </div>
       </div>
     </section>
@@ -778,25 +777,6 @@
         }
       }
       tabBtns.forEach(btn => btn.addEventListener('click', () => activateTab(btn.dataset.tab)));
-
-      // ---------- Notas de revisión humana (localStorage seguro) ----------
-      const notesEl = document.getElementById('human-notes');
-      const saveMsg = document.getElementById('save-msg');
-      const NOTES_KEY = 'jardin_digital_lego_gabm_notes_v1';
-      try {
-        const saved = localStorage.getItem(NOTES_KEY);
-        if (saved) notesEl.value = saved;
-      } catch (e) { /* Sin almacenamiento local */ }
-
-      document.getElementById('btn-save-notes').addEventListener('click', () => {
-        try {
-          localStorage.setItem(NOTES_KEY, notesEl.value);
-          saveMsg.textContent = 'Notas guardadas localmente.';
-        } catch (e) {
-          saveMsg.textContent = 'No se pudo acceder al almacenamiento local.';
-        }
-        setTimeout(() => { saveMsg.textContent = ''; }, 2800);
-      });
 
       // ---------- Metadatos generales de zonas ----------
       const ZONE_ORDER = ['overview', 'pool', 'beach', 'lake', 'shower', 'garden', 'dining', 'bedroom', 'balcony'];
@@ -1659,7 +1639,6 @@
       });
 
       window.addEventListener('keydown', e => {
-        if (document.activeElement === notesEl) return;
         if (e.key >= '1' && e.key <= '9') selectZone(ZONE_ORDER[Number(e.key) - 1]);
       });
 
