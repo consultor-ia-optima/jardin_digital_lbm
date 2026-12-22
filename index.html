@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jardín Digital | Leonardo Briceño Moreno</title>
+  <meta name="description" content="Archivo personal de investigaciones, lecturas y análisis sobre Inteligencia Artificial, Control Fiscal y GRC, Finanzas, Mentalidad e Historia.">
+  <meta property="og:title" content="Jardín Digital | Leonardo Briceño Moreno">
+  <meta property="og:description" content="Repositorio abierto de análisis interdisciplinarios traducidos a experiencias web didácticas e interactivas.">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --text-main: #1c1917;
+      --text-muted: #57534e;
+      --border: #e7e5e4;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --accent-soft: #f0fdfa;
+      --badge-verified-bg: #dcfce7;
+      --badge-verified-text: #166534;
+      --badge-draft-bg: #fef3c7;
+      --badge-draft-text: #92400e;
+      --disclaimer-bg: #fffbeb;
+      --disclaimer-border: #f59e0b;
+      --disclaimer-text: #78350f;
+      --radius: 10px;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      padding: 1.75rem 1.25rem 4.5rem;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    /* Barra superior compartida */
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .brand-tag {
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Encabezado Editorial */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 4vw, 2.55rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 760px;
+      margin-bottom: 1.25rem;
+    }
+
+    .methodology-note {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      padding: 0.85rem 1rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Controles de Búsqueda y Brújula Temática */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .search-bar {
+      width: 100%;
+      padding: 0.78rem 1rem;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-bar:focus {
+      border-color: var(--accent);
+    }
+
+    .filter-section-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .category-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .cat-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .cat-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .cat-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Panel contextual de Subtemas y Aviso Legal */
+    .category-drawer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+      display: none;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .category-drawer.visible {
+      display: flex;
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .drawer-title {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .subtopic-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .subtopic-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.3rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .subtopic-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-main);
+    }
+
+    .subtopic-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .financial-disclaimer {
+      background: var(--disclaimer-bg);
+      border: 1px solid var(--disclaimer-border);
+      color: var(--disclaimer-text);
+      padding: 0.7rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    /* Barra de estadísticas y cuadrícula */
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .reset-link {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      display: none;
+    }
+
+    .reset-link.visible {
+      display: inline;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.07);
+    }
+
+    .card-meta-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+      font-size: 0.75rem;
+    }
+
+    .cat-code {
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.22rem 0.6rem;
+      border-radius: 4px;
+      line-height: 1.3;
+    }
+
+    .status-badge {
+      padding: 0.22rem 0.55rem;
+      border-radius: 4px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .status-verificado {
+      background: var(--badge-verified-bg);
+      color: var(--badge-verified-text);
+    }
+
+    .status-exploratorio {
+      background: var(--badge-draft-bg);
+      color: var(--badge-draft-text);
+    }
+
+    .subtopic-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .card h2 {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      line-height: 1.35;
+      margin-bottom: 0.6rem;
+      color: var(--text-main);
+    }
+
+    .card p {
+      font-size: 0.91rem;
+      color: var(--text-muted);
+      margin-bottom: 1.1rem;
+    }
+
+    .card-note {
+      font-size: 0.76rem;
+      color: var(--disclaimer-text);
+      background: var(--disclaimer-bg);
+      padding: 0.35rem 0.55rem;
+      border-radius: 4px;
+      margin-bottom: 0.9rem;
+    }
+
+    .card-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .format-pill {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <nav class="top-nav" aria-label="Navegación principal">
+    <a href="index.html" class="brand-tag">Leonardo Briceño Moreno · Jardín Digital</a>
+    <div class="nav-links">
+      <a href="index.html" aria-current="page">Inicio y Archivo</a>
+      <a href="sobre-mi.html">Sobre Mí + Contacto</a>
+    </div>
+  </nav>
+
+  <header>
+    <div class="eyebrow">Repositorio de Conocimiento y Síntesis</div>
+    <h1>Investigaciones, Lecturas y Modelos Analíticos</h1>
+    <p class="subtitle">
+      Espacio abierto de exploración interdisciplinaria sobre inteligencia artificial, control fiscal y gestión pública, mercados financieros, mentalidad e historia de las ideas.
+    </p>
+    <div class="methodology-note">
+      <strong>Nota metodológica:</strong> Las páginas y visualizaciones de este archivo se construyen con asistencia de IA a partir de notas propias, lecturas y fuentes documentales, pasando por curaduría y revisión manual antes de su publicación.
+    </div>
+  </header>
+
+  <section class="controls" aria-label="Buscador y filtros temáticos">
+    <input 
+      type="search" 
+      id="searchInput" 
+      class="search-bar" 
+      placeholder="Buscar por título, subtema, concepto, autor o palabra clave (ej. FAIR, XAI, PMAD-UNAL, estoicismo)..."
+      aria-label="Buscar publicaciones"
+    >
+
+    <div>
+      <span class="filter-section-label">Categorías Temáticas</span>
+      <div class="category-group" id="categoryButtons">
+        <button class="cat-btn active" data-cat="Todas">Todas las categorías</button>
+      </div>
+    </div>
+
+    <!-- Panel dinámico de subtemas y notas aclaratorias -->
+    <div class="category-drawer" id="categoryDrawer" aria-live="polite">
+      <div class="drawer-header">
+        <span class="drawer-title" id="drawerTitle"></span>
+      </div>
+      <div class="subtopic-list" id="subtopicButtons"></div>
+      <div class="financial-disclaimer" id="drawerDisclaimer" style="display: none;"></div>
+    </div>
+  </section>
+
+  <div class="stats-bar">
+    <span id="statsBar">Mostrando 0 publicaciones</span>
+    <button type="button" class="reset-link" id="resetFiltersBtn">Limpiar filtros</button>
+  </div>
+
+  <main class="grid" id="cardsGrid"></main>
+
+  <footer>
+    <span>Curaduría y dirección editorial: Leonardo Briceño Moreno · Actualizado en diciembre de 2026</span>
+    <span>Arquitectura web asistida por IA bajo revisión humana.</span>
+  </footer>
+</div>
+
+<script>
+  /**
+   * TAXONOMÍA DEL JARDÍN DIGITAL
+   * Definición exacta de las 5 categorías temáticas y sus subtemas.
+   */
+  const CATEGORIAS = [
+    {
+      id: "3.1",
+      nombre: "3.1. Inteligencia Artificial, Ética y Futuro del Trabajo",
+      carpeta: "analisis/3-1-ia-etica-trabajo",
+      subtemas: [
+        "IA agéntica y flujos de trabajo",
+        "Explicabilidad (XAI) y gobernanza algorítmica",
+        "Impacto de la automatización en el empleo profesional",
+        "Democracia aumentada y conciencia artificial"
+      ]
+    },
+    {
+      id: "3.2",
+      nombre: "3.2. Control Fiscal, Legalidad, Gestión Pública y GRC",
+      carpeta: "analisis/3-2-control-fiscal-grc",
+      subtemas: [
+        "Modernización de la auditoría pública",
+        "Gestión de riesgos (marcos GRC y cuantificación tipo FAIR)",
+        "Evaluación de proyectos de inversión",
+        "Transparencia institucional",
+        "Informalidad e Ilegalidad y grados de cumplimiento normativo (PMAD-UNAL)"
+      ]
+    },
+    {
+      id: "3.3",
+      nombre: "3.3. Finanzas personales e Inversión",
+      carpeta: "analisis/3-3-finanzas-inversion",
+      subtemas: [
+        "Análisis macroeconómico",
+        "Fundamentos de inversión en renta variable internacional",
+        "Gestión de portafolios",
+        "Educación financiera"
+      ],
+      aviso: "Nota aclaratoria: Todo el contenido publicado en esta categoría tiene fines estrictamente educativos, informativos y analíticos. No constituye asesoría financiera, tributaria ni recomendación personalizada de inversión."
+    },
+    {
+      id: "3.4",
+      nombre: "3.4. Mentalidad, Ideas y Reflexiones",
+      carpeta: "analisis/3-4-mentalidad-ideas",
+      subtemas: [
+        "Psicología positiva",
+        "Mentalidad",
+        "Reflexiones y estoicismo",
+        "Conducta y actitud"
+      ]
+    },
+    {
+      id: "3.5",
+      nombre: "3.5. Curiosidades y otros temas de interés (datos e historia)",
+      carpeta: "analisis/3-5-curiosidades-historia",
+      subtemas: [
+        "Estadísticas descriptivas",
+        "Investigaciones de casos aislados",
+        "Historia o historia de las ideas"
+      ]
+    }
+  ];
+
+  /**
+   * CATÁLOGO DE PUBLICACIONES
+   * Añade aquí cada nueva página HTML creada dentro de la carpeta analisis/...
+   */
+  const PUBLICACIONES = [
+    {
+      titulo: "Orquestación Agéntica y Supervisión Humana en Vigilancia Documental",
+      resumen: "Arquitectura de flujos con agentes de IA para rastrear, filtrar y sintetizar literatura técnica manteniendo trazabilidad y control de errores.",
+      categoriaId: "3.1",
+      subtema: "IA agéntica y flujos de trabajo",
+      formato: "Guía Visual",
+      estado: "Verificado",
+      fecha: "Dic 2026",
+      url: "analisis/3-1-ia-etica-trabajo/orquestacion-agentica.html",
+      tags: ["agentes", "flujos", "xai", "auditoría", "human-in-the-loop"]
+    },
+    {
+      titulo: "Democracia Aumentada y el Debate sobre la Conciencia Artificial",
+      resumen: "Exploración filosófica sobre modelos de deliberación colectiva asistida por IA y los criterios funcionales frente a los fenomenológicos en sistemas sintéticos.",
+      categoriaId: "3.1",
+      subtema: "Democracia aumentada y conciencia artificial",
+      formato: "Ensayo Interactivo",
+      estado: "Exploratorio",
+      fecha: "Dic 2026",
+      url: "analisis/3-1-ia-etica-trabajo/democracia-conciencia-ia.html",
+      tags: ["ética", "filosofía", "democracia", "conciencia"]
+    },
+    {
+      titulo: "Cuantificación de Riesgos Institucionales mediante el Modelo FAIR",
+      resumen: "Aplicación práctica de análisis cuantitativo de riesgos y simulación Monte Carlo para traducir amenazas operativas del sector público a rangos financieros.",
+      categoriaId: "3.2",
+      subtema: "Gestión de riesgos (marcos GRC y cuantificación tipo FAIR)",
+      formato: "Cuaderno Analítico",
+      estado: "Verificado",
+      fecha: "Nov 2026",
+      url: "analisis/3-2-control-fiscal-grc/cuantificacion-riesgo-fair.html",
+      tags: ["grc", "fair", "riesgos", "control fiscal", "monte carlo"]
+    },
+    {
+      titulo: "Informalidad, Ilegalidad y Grados de Cumplimiento Normativo",
+      resumen: "Síntesis analítica sobre las fronteras conceptuales entre informalidad económica, ilegalidad y cumplimiento regulatorio desde una perspectiva territorial e institucional.",
+      categoriaId: "3.2",
+      subtema: "Informalidad e Ilegalidad y grados de cumplimiento normativo (PMAD-UNAL)",
+      formato: "Síntesis Académica",
+      estado: "Verificado",
+      fecha: "Nov 2026",
+      url: "analisis/3-2-control-fiscal-grc/informalidad-cumplimiento-pmad.html",
+      tags: ["pmad-unal", "legalidad", "informalidad", "cumplimiento", "regulación"]
+    },
+    {
+      titulo: "Lectura Analítica de Reportes Anuales (10-K) y Ventajas Competitivas",
+      resumen: "Guía estructurada para evaluar calidad del negocio, generación de flujo de caja libre, retorno sobre el capital (ROIC) y riesgos en renta variable internacional.",
+      categoriaId: "3.3",
+      subtema: "Fundamentos de inversión en renta variable internacional",
+      formato: "Guía de Estudio",
+      estado: "Verificado",
+      fecha: "Oct 2026",
+      url: "analisis/3-3-finanzas-inversion/lectura-reportes-10k.html",
+      tags: ["acciones", "10-k", "roic", "valoración", "renta variable"]
+    },
+    {
+      titulo: "Dicotomía del Control y Toma de Decisiones bajo Incertidumbre",
+      resumen: "Notas de lectura sobre estoicismo práctico, regulación emocional y arquitectura de hábitos para sostener el foco en entornos complejos.",
+      categoriaId: "3.4",
+      subtema: "Reflexiones y estoicismo",
+      formato: "Mapa Conceptual",
+      estado: "Exploratorio",
+      fecha: "Oct 2026",
+      url: "analisis/3-4-mentalidad-ideas/estoicismo-toma-decisiones.html",
+      tags: ["estoicismo", "mentalidad", "hábitos", "psicología"]
+    },
+    {
+      titulo: "De los Juegos de Azar al Cálculo Actuarial: Historia del Concepto de Riesgo",
+      resumen: "Recorrido histórico por la evolución matemática y filosófica de la probabilidad, desde Pascal y Fermat hasta la gestión moderna de la incertidumbre.",
+      categoriaId: "3.5",
+      subtema: "Historia o historia de las ideas",
+      formato: "Línea de Tiempo",
+      estado: "Verificado",
+      fecha: "Sep 2026",
+      url: "analisis/3-5-curiosidades-historia/historia-concepto-riesgo.html",
+      tags: ["historia", "probabilidad", "riesgo", "ideas", "estadística"]
+    }
+  ];
+
+  // Referencias al DOM
+  const categoryButtonsContainer = document.getElementById("categoryButtons");
+  const categoryDrawer = document.getElementById("categoryDrawer");
+  const drawerTitle = document.getElementById("drawerTitle");
+  const subtopicButtonsContainer = document.getElementById("subtopicButtons");
+  const drawerDisclaimer = document.getElementById("drawerDisclaimer");
+  const searchInput = document.getElementById("searchInput");
+  const statsBar = document.getElementById("statsBar");
+  const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+  const cardsGrid = document.getElementById("cardsGrid");
+
+  let activeCatId = "Todas";
+  let activeSubtema = "Todos";
+  let searchQuery = "";
+
+  // Inicializar botones de las 5 categorías
+  function initCategoryButtons() {
+    CATEGORIAS.forEach(cat => {
+      const btn = document.createElement("button");
+      btn.className = "cat-btn";
+      btn.dataset.cat = cat.id;
+      btn.textContent = cat.nombre;
+      categoryButtonsContainer.appendChild(btn);
+    });
+
+    categoryButtonsContainer.addEventListener("click", (e) => {
+      if (!e.target.classList.contains("cat-btn")) return;
+
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+
+      activeCatId = e.target.dataset.cat;
+      activeSubtema = "Todos";
+      updateCategoryDrawer();
+      renderCards();
+    });
+  }
+
+  // Actualizar el panel contextual de subtemas y aviso legal
+  function updateCategoryDrawer() {
+    if (activeCatId === "Todas") {
+      categoryDrawer.classList.remove("visible");
+      drawerDisclaimer.style.display = "none";
+      return;
+    }
+
+    const catObj = CATEGORIAS.find(c => c.id === activeCatId);
+    if (!catObj) return;
+
+    drawerTitle.textContent = `Subtemas de ${catObj.nombre}`;
+    subtopicButtonsContainer.innerHTML = "";
+
+    const allSubBtn = document.createElement("button");
+    allSubBtn.className = "subtopic-btn active";
+    allSubBtn.dataset.subtema = "Todos";
+    allSubBtn.textContent = "Todos los subtemas";
+    subtopicButtonsContainer.appendChild(allSubBtn);
+
+    catObj.subtemas.forEach(sub => {
+      const btn = document.createElement("button");
+      btn.className = "subtopic-btn";
+      btn.dataset.subtema = sub;
+      btn.textContent = sub;
+      subtopicButtonsContainer.appendChild(btn);
+    });
+
+    if (catObj.aviso) {
+      drawerDisclaimer.textContent = catObj.aviso;
+      drawerDisclaimer.style.display = "block";
+    } else {
+      drawerDisclaimer.style.display = "none";
+    }
+
+    categoryDrawer.classList.add("visible");
+  }
+
+  // Delegación de eventos para filtrar por subtema
+  subtopicButtonsContainer.addEventListener("click", (e) => {
+    if (!e.target.classList.contains("subtopic-btn")) return;
+
+    document.querySelectorAll(".subtopic-btn").forEach(b => b.classList.remove("active"));
+    e.target.classList.add("active");
+
+    activeSubtema = e.target.dataset.subtema;
+    renderCards();
+  });
+
+  // Renderizar tarjetas filtradas
+  function renderCards() {
+    const q = searchQuery.toLowerCase().trim();
+    const hasActiveFilters = activeCatId !== "Todas" || activeSubtema !== "Todos" || q !== "";
+
+    resetFiltersBtn.classList.toggle("visible", hasActiveFilters);
+
+    const filtered = PUBLICACIONES.filter(item => {
+      const matchesCat = activeCatId === "Todas" || item.categoriaId === activeCatId;
+      const matchesSub = activeSubtema === "Todos" || item.subtema === activeSubtema;
+
+      const catObj = CATEGORIAS.find(c => c.id === item.categoriaId);
+      const catName = catObj ? catObj.nombre : "";
+
+      const searchableText = [
+        item.titulo,
+        item.resumen,
+        catName,
+        item.subtema,
+        item.formato,
+        ...(item.tags || [])
+      ].join(" ").toLowerCase();
+
+      const matchesSearch = !q || searchableText.includes(q);
+      return matchesCat && matchesSub && matchesSearch;
+    });
+
+    statsBar.textContent = `Mostrando ${filtered.length} de ${PUBLICACIONES.length} publicaciones`;
+
+    if (filtered.length === 0) {
+      cardsGrid.innerHTML = `
+        <div class="empty-state">
+          No se encontraron publicaciones para esta combinación de categoría, subtema o búsqueda.
+        </div>
+      `;
+      return;
+    }
+
+    cardsGrid.innerHTML = filtered.map(item => {
+      const catObj = CATEGORIAS.find(c => c.id === item.categoriaId);
+      const catLabel = catObj ? catObj.nombre : item.categoriaId;
+      const statusClass = item.estado === "Verificado" ? "status-verificado" : "status-exploratorio";
+      const statusLabel = item.estado === "Verificado" ? "✓ Verificado" : "◔ Exploratorio";
+
+      const isFinance = item.categoriaId === "3.3";
+      const financeNoteHtml = isFinance
+        ? `<div class="card-note">Contenido educativo y analítico; no constituye asesoría financiera.</div>`
+        : "";
+
+      return `
+        <a href="${item.url}" class="card">
+          <div>
+            <div class="card-meta-top">
+              <span class="cat-code">${catLabel}</span>
+              <span class="status-badge ${statusClass}">${statusLabel}</span>
+            </div>
+            <span class="subtopic-label">${item.subtema}</span>
+            <h2>${item.titulo}</h2>
+            <p>${item.resumen}</p>
+          </div>
+          <div>
+            ${financeNoteHtml}
+            <div class="card-footer">
+              <span class="format-pill">${item.formato}</span>
+              <span>${item.fecha}</span>
+            </div>
+          </div>
+        </a>
+      `;
+    }).join("");
+  }
+
+  searchInput.addEventListener("input", (e) => {
+    searchQuery = e.target.value;
+    renderCards();
+  });
+
+  resetFiltersBtn.addEventListener("click", () => {
+    activeCatId = "Todas";
+    activeSubtema = "Todos";
+    searchQuery = "";
+    searchInput.value = "";
+
+    document.querySelectorAll(".cat-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.cat === "Todas");
+    });
+
+    updateCategoryDrawer();
+    renderCards();
+  });
+
+  initCategoryButtons();
+  renderCards();
+</script>
+
+</body>
+</html>
