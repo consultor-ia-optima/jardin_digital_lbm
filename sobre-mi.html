@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sobre Mí y Contacto | Leonardo Briceño Moreno</title>
-  <meta name="description" content="Perfil ejecutivo, trayectoria en control fiscal, gestión pública, sostenibilidad e inteligencia artificial de Leonardo Briceño Moreno.">
-  <meta property="og:title" content="Sobre Mí y Contacto | Leonardo Briceño Moreno">
-  <meta property="og:description" content="Enfoque interdisciplinario entre administración, desarrollo sostenible, vigilancia fiscal e inteligencia artificial.">
+  <title>Sobre Mí + Contacto | Leonardo Briceño Moreno</title>
+  <meta name="description" content="Perfil ejecutivo, trayectoria en control fiscal y gestión pública, formación en la Universidad Nacional de Colombia y canal de contacto de Leonardo Briceño Moreno.">
+  <meta property="og:title" content="Sobre Mí + Contacto | Leonardo Briceño Moreno">
+  <meta property="og:description" content="Administración de empresas, desarrollo sostenible, vigilancia fiscal e inteligencia artificial.">
   <meta property="og:type" content="profile">
   <style>
     :root {
@@ -18,6 +18,8 @@
       --accent: #0f766e;
       --accent-hover: #115e59;
       --accent-soft: #f0fdfa;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
       --radius: 10px;
       --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
@@ -33,16 +35,16 @@
       background-color: var(--bg);
       color: var(--text-main);
       font-family: var(--font-sans);
-      line-height: 1.6;
+      line-height: 1.65;
       padding: 1.75rem 1.25rem 4.5rem;
     }
 
     .container {
-      max-width: 980px;
+      max-width: 1080px;
       margin: 0 auto;
     }
 
-    /* Barra superior de navegación compartida */
+    /* Barra superior compartida con index.html */
     .top-nav {
       display: flex;
       justify-content: space-between;
@@ -55,19 +57,11 @@
       font-size: 0.9rem;
     }
 
-    .back-link {
-      color: var(--accent);
+    .brand-tag {
+      font-weight: 700;
+      color: var(--text-main);
       text-decoration: none;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      transition: color 0.15s ease;
-    }
-
-    .back-link:hover {
-      color: var(--accent-hover);
-      text-decoration: underline;
+      letter-spacing: -0.01em;
     }
 
     .nav-links {
@@ -79,17 +73,23 @@
       color: var(--text-muted);
       text-decoration: none;
       font-weight: 500;
+      transition: color 0.15s ease;
     }
 
     .nav-links a:hover,
     .nav-links a[aria-current="page"] {
-      color: var(--text-main);
+      color: var(--accent);
       font-weight: 600;
     }
 
-    /* Cabecera de Perfil */
+    /* Encabezado Hero */
     header {
-      margin-bottom: 2.25rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2rem;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
     }
 
     .eyebrow {
@@ -98,323 +98,311 @@
       letter-spacing: 0.08em;
       color: var(--accent);
       font-weight: 700;
-      margin-bottom: 0.45rem;
     }
 
     h1 {
       font-family: var(--font-serif);
-      font-size: clamp(1.9rem, 4vw, 2.5rem);
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      font-weight: 700;
       line-height: 1.2;
-      margin-bottom: 0.65rem;
     }
 
-    .lead {
-      font-size: 1.08rem;
+    .subtitle {
       color: var(--text-muted);
-      max-width: 740px;
+      font-size: 1.05rem;
+      max-width: 760px;
     }
 
-    /* Sistema de Pestañas (Divulgación Progresiva) */
-    .profile-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      margin-bottom: 2.5rem;
-    }
-
-    .tablist {
+    .hero-pills {
       display: flex;
       flex-wrap: wrap;
-      background: #f5f5f4;
+      gap: 0.5rem;
+      margin-top: 0.35rem;
+    }
+
+    .pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #ccfbf1;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Pestañas interactivas */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
       border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
     }
 
     .tab-btn {
-      flex: 1 1 auto;
-      background: transparent;
-      border: none;
-      border-bottom: 3px solid transparent;
-      padding: 1rem 1.15rem;
-      font-family: var(--font-sans);
-      font-size: 0.92rem;
-      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
       color: var(--text-muted);
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
       cursor: pointer;
-      text-align: center;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      transition: all 0.15s ease;
+      font-family: var(--font-sans);
     }
 
     .tab-btn:hover {
+      border-color: var(--accent);
       color: var(--text-main);
-      background: rgba(255, 255, 255, 0.6);
+      background: var(--accent-soft);
     }
 
     .tab-btn[aria-selected="true"] {
-      background: var(--surface);
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-    }
-
-    .tab-btn:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: -2px;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
     }
 
     .tab-panel {
-      padding: 2rem;
       display: none;
+      animation: fadeIn 0.2s ease;
     }
 
     .tab-panel.active {
       display: block;
     }
 
-    .tab-panel h2 {
-      font-family: var(--font-serif);
-      font-size: 1.45rem;
-      margin-bottom: 1rem;
-      color: var(--text-main);
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .tab-panel p {
-      margin-bottom: 1rem;
-      max-width: 72ch;
-      color: var(--text-main);
-    }
-
-    .tab-panel p:last-child {
-      margin-bottom: 0;
-    }
-
-    /* Bloques internos dentro de las pestañas */
-    .pillar-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1rem;
-      margin-top: 1.25rem;
-    }
-
-    .pillar-item {
-      background: var(--bg);
+    /* Tarjetas de contenido */
+    .card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.1rem;
-    }
-
-    .pillar-item h3 {
-      font-size: 0.98rem;
-      color: var(--accent);
-      margin-bottom: 0.4rem;
-    }
-
-    .pillar-item p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 0;
-    }
-
-    .timeline {
-      list-style: none;
-      border-left: 2px solid var(--border);
-      margin-left: 0.5rem;
-      padding-left: 1.35rem;
-      margin-top: 1.25rem;
-    }
-
-    .timeline li {
-      position: relative;
+      border-radius: var(--radius);
+      padding: 1.6rem;
       margin-bottom: 1.25rem;
     }
 
-    .timeline li:last-child {
+    .card h2 {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      margin-bottom: 0.75rem;
+      color: var(--text-main);
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
+      color: var(--text-main);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      margin-bottom: 0.95rem;
+      max-width: 72ch;
+    }
+
+    .card p:last-child {
       margin-bottom: 0;
     }
 
-    .timeline li::before {
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    /* Línea de tiempo (Trayectoria) */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      border-left: 2px solid var(--border);
+      padding-left: 1.25rem;
+      margin-top: 0.75rem;
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-item::before {
       content: "";
       position: absolute;
-      left: -1.72rem;
+      left: -1.62rem;
       top: 0.42rem;
       width: 10px;
       height: 10px;
       border-radius: 50%;
       background: var(--accent);
+      border: 2px solid var(--surface);
+      box-shadow: 0 0 0 2px var(--accent-soft);
     }
 
-    .timeline strong {
-      display: block;
-      font-size: 1rem;
+    .timeline-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
       margin-bottom: 0.2rem;
     }
 
-    .timeline span {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      display: block;
-      max-width: 68ch;
-    }
-
-    /* Sección Inferior: Contacto + Ecosistema Digital */
-    .connect-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 0.85fr;
-      gap: 1.5rem;
-      align-items: start;
-    }
-
-    @media (max-width: 768px) {
-      .connect-grid {
-        grid-template-columns: 1fr;
-      }
-      .tab-panel {
-        padding: 1.4rem;
-      }
-    }
-
-    .panel-box {
-      background: var(--surface);
+    /* Principios */
+    .principle-card {
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.75rem;
+      border-top: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 1.2rem;
     }
 
-    .panel-box h2 {
-      font-family: var(--font-serif);
-      font-size: 1.35rem;
-      margin-bottom: 0.45rem;
+    .principle-card p {
+      font-size: 0.93rem;
+      margin-bottom: 0;
     }
 
-    .panel-subtitle {
-      font-size: 0.92rem;
+    /* Ecosistema digital */
+    .eco-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.15rem;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .eco-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .eco-card strong {
+      color: var(--text-main);
+      font-size: 0.98rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .eco-card span {
+      font-size: 0.85rem;
       color: var(--text-muted);
-      margin-bottom: 1.35rem;
+      margin-bottom: 0.6rem;
     }
 
-    /* Formulario con Selector de Intención */
+    .eco-link-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Formulario con selector de intención */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
     .form-group {
-      margin-bottom: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 1rem;
     }
 
     label {
-      display: block;
       font-size: 0.88rem;
       font-weight: 600;
-      margin-bottom: 0.35rem;
       color: var(--text-main);
     }
 
-    select,
     input[type="text"],
     input[type="email"],
+    select,
     textarea {
       width: 100%;
-      padding: 0.68rem 0.85rem;
+      padding: 0.72rem 0.9rem;
+      font-size: 0.95rem;
       font-family: var(--font-sans);
-      font-size: 0.94rem;
       color: var(--text-main);
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 7px;
+      border-radius: 8px;
       outline: none;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      transition: border-color 0.15s ease;
     }
 
-    select:focus,
     input:focus,
+    select:focus,
     textarea:focus {
       border-color: var(--accent);
       background: var(--surface);
     }
 
     textarea {
-      min-height: 110px;
+      min-height: 120px;
       resize: vertical;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 0.78rem 1.4rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+      font-family: var(--font-sans);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .form-feedback {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      background: var(--success-bg);
+      color: var(--success-text);
+      font-size: 0.9rem;
+      border: 1px solid #86efac;
+    }
+
+    .form-feedback.visible {
+      display: block;
     }
 
     .intent-hint {
       font-size: 0.82rem;
       color: var(--accent);
-      background: var(--accent-soft);
-      padding: 0.45rem 0.7rem;
-      border-radius: 6px;
-      margin-top: 0.45rem;
+      margin-top: 0.2rem;
+      min-height: 1.1rem;
     }
 
-    .btn-submit {
-      background: var(--accent);
-      color: #ffffff;
-      border: none;
-      padding: 0.75rem 1.35rem;
-      font-family: var(--font-sans);
-      font-size: 0.95rem;
-      font-weight: 600;
-      border-radius: 7px;
-      cursor: pointer;
-      transition: background-color 0.15s ease;
-    }
-
-    .btn-submit:hover {
-      background: var(--accent-hover);
-    }
-
-    .form-feedback {
-      margin-top: 1rem;
-      padding: 0.85rem 1rem;
-      border-radius: 7px;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent);
-      color: var(--text-main);
-      font-size: 0.9rem;
-      display: none;
-    }
-
-    /* Ecosistema Digital */
-    .social-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .social-link {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.85rem 1rem;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      text-decoration: none;
-      color: var(--text-main);
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-
-    .social-link:hover {
-      border-color: var(--accent);
-      transform: translateX(2px);
-    }
-
-    .social-title {
-      font-weight: 600;
-      font-size: 0.95rem;
-      display: block;
-    }
-
-    .social-desc {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    .social-arrow {
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 1rem;
-    }
-
-    /* Pie de página de transparencia */
+    /* Footer compartido */
     footer {
-      margin-top: 3rem;
+      margin-top: 3.5rem;
       padding-top: 1.25rem;
       border-top: 1px solid var(--border);
       font-size: 0.84rem;
@@ -424,13 +412,23 @@
       justify-content: space-between;
       gap: 0.75rem;
     }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
 
 <div class="container">
   <nav class="top-nav" aria-label="Navegación principal">
-    <a href="index.html" class="back-link">← Volver al Índice</a>
+    <a href="index.html" class="brand-tag">Leonardo Briceño Moreno · Jardín Digital</a>
     <div class="nav-links">
       <a href="index.html">Inicio y Archivo</a>
       <a href="sobre-mi.html" aria-current="page">Sobre Mí + Contacto</a>
@@ -438,228 +436,261 @@
   </nav>
 
   <header>
-    <div class="eyebrow">Perfil Profesional y Contacto</div>
-    <h1>Leonardo Briceño Moreno</h1>
-    <p class="lead">
-      Administrador de empresas y magíster en medio ambiente y desarrollo. Su trabajo articula el control fiscal, la gestión de proyectos públicos, la sostenibilidad y la aplicación analítica de la inteligencia artificial.
+    <div class="eyebrow">Perfil, Trayectoria y Conversaciones</div>
+    <h1>¡Hola! Soy Leonardo Briceño Moreno</h1>
+    <p class="subtitle">
+      Administrador de empresas, curioso incansable y profesional del sector público. Me apasiona conectar el rigor del control fiscal y la sostenibilidad con el potencial transformador de la inteligencia artificial.
     </p>
+    <div class="hero-pills">
+      <span class="pill">Control Fiscal y GRC</span>
+      <span class="pill">Desarrollo Sostenible</span>
+      <span class="pill">Inteligencia Artificial</span>
+      <span class="pill">Sector Minero-Energético</span>
+    </div>
   </header>
 
+  <!-- Navegación por pestañas -->
+  <div class="tabs-bar" role="tablist" aria-label="Secciones de Sobre Mí">
+    <button class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-perfil" id="tab-perfil">Perfil Ejecutivo</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-trayectoria" id="tab-trayectoria">Trayectoria</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-formacion" id="tab-formacion">Formación e Investigación</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-principios" id="tab-principios">Principios y Enfoque</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-contacto" id="tab-contacto">Contacto y Ecosistema</button>
+  </div>
+
   <main>
-    <!-- Módulo con pestañas para el perfil en tercera persona -->
-    <section class="profile-card" aria-label="Información biográfica y profesional">
-      <div class="tablist" role="tablist" aria-label="Secciones del perfil">
-        <button class="tab-btn" role="tab" id="tab-perfil" aria-selected="true" aria-controls="panel-perfil" tabindex="0">
-          Perfil Ejecutivo
-        </button>
-        <button class="tab-btn" role="tab" id="tab-trayectoria" aria-selected="false" aria-controls="panel-trayectoria" tabindex="-1">
-          Trayectoria Profesional
-        </button>
-        <button class="tab-btn" role="tab" id="tab-formacion" aria-selected="false" aria-controls="panel-formacion" tabindex="-1">
-          Formación e Investigación
-        </button>
-        <button class="tab-btn" role="tab" id="tab-principios" aria-selected="false" aria-controls="panel-principios" tabindex="-1">
-          Principios y Enfoque
-        </button>
+    <!-- 1. Perfil Ejecutivo -->
+    <section class="tab-panel active" id="panel-perfil" role="tabpanel" aria-labelledby="tab-perfil">
+      <div class="card">
+        <h2>En la intersección entre lo público, lo sostenible y la tecnología</h2>
+        <p>
+          A lo largo de mi carrera descubrí que los desafíos más interesantes rara vez caben en una sola disciplina. Por eso construí un enfoque interdisciplinario que une la <strong>administración de empresas</strong>, el <strong>desarrollo sostenible</strong>, la <strong>vigilancia fiscal</strong> y la exploración práctica de la <strong>inteligencia artificial</strong>.
+        </p>
+        <p>
+          Disfruto traducir problemas complejos —ya sea evaluar el impacto de un proyecto público, entender la dinámica de riesgos en sectores estratégicos o diseñar flujos de trabajo asistidos por IA— en análisis claros, honestos y accionables. Me motiva contribuir a instituciones más transparentes y eficientes, sin perder nunca el entusiasmo por aprender algo nuevo cada semana.
+        </p>
       </div>
 
-      <!-- Pestaña 1: Perfil Ejecutivo -->
-      <div class="tab-panel active" role="tabpanel" id="panel-perfil" aria-labelledby="tab-perfil">
-        <h2>Perfil Ejecutivo</h2>
-        <p>
-          Leonardo Briceño Moreno desarrolla un enfoque interdisciplinario que integra la administración de empresas, la sostenibilidad ambiental, la vigilancia fiscal y el análisis de tecnologías emergentes basadas en inteligencia artificial.
-        </p>
-        <p>
-          Su labor profesional parte de una premisa operativa: la gestión pública y el control institucional requieren herramientas analíticas capaces de evaluar tanto la viabilidad financiera y regulatoria de las decisiones como sus impactos socioambientales y tecnológicos a largo plazo.
-        </p>
-        <div class="pillar-list">
-          <div class="pillar-item">
-            <h3>Gestión y Vigilancia Fiscal</h3>
-            <p>Evaluación del uso de recursos públicos, gestión de riesgos institucionales y cumplimiento normativo bajo estándares técnicos de auditoría.</p>
-          </div>
-          <div class="pillar-item">
-            <h3>Sostenibilidad y Desarrollo</h3>
-            <p>Integración de criterios ambientales, económicos y territoriales en la formulación y seguimiento de políticas y proyectos estratégicos.</p>
-          </div>
-          <div class="pillar-item">
-            <h3>Inteligencia Artificial Aplicada</h3>
-            <p>Exploración de flujos agénticos, gobernanza algorítmica y síntesis documental asistida para fortalecer el análisis complejo.</p>
-          </div>
+      <div class="grid-3">
+        <div class="card" style="margin-bottom: 0;">
+          <h3>Administración y Gestión</h3>
+          <p>Enfoque en eficiencia operativa, evaluación de proyectos de inversión y toma de decisiones basada en evidencia.</p>
+        </div>
+        <div class="card" style="margin-bottom: 0;">
+          <h3>Control Fiscal y Sostenibilidad</h3>
+          <p>Vigilancia rigurosa de los recursos públicos integrada con una visión territorial y de desarrollo sostenible.</p>
+        </div>
+        <div class="card" style="margin-bottom: 0;">
+          <h3>IA y Futuro del Trabajo</h3>
+          <p>Curiosidad activa por los agentes de IA, la explicabilidad algorítmica y el diseño de experiencias web didácticas.</p>
         </div>
       </div>
+    </section>
 
-      <!-- Pestaña 2: Trayectoria Profesional y Pública -->
-      <div class="tab-panel" role="tabpanel" id="panel-trayectoria" aria-labelledby="tab-trayectoria" hidden>
+    <!-- 2. Trayectoria Profesional y Pública -->
+    <section class="tab-panel" id="panel-trayectoria" role="tabpanel" aria-labelledby="tab-trayectoria">
+      <div class="card">
         <h2>Trayectoria Profesional y Pública</h2>
         <p>
-          A lo largo de su carrera en el sector público y en espacios académicos, ha centrado su actividad en el control fiscal, la evaluación de inversiones estatales y el seguimiento técnico de sectores estratégicos para el desarrollo económico.
+          Mi recorrido profesional se ha forjado principalmente en el servicio público, donde he tenido el privilegio de trabajar muy cerca de la gestión estatal, la rendición de cuentas y los sectores estratégicos del país.
         </p>
-        <ul class="timeline">
-          <li>
-            <strong>Auditoría Gubernamental y Control Fiscal</strong>
-            <span>Participación en procesos de vigilancia y control sobre la gestión financiera, contractual y de cumplimiento en entidades estatales, orientados a verificar la eficiencia y legalidad en el manejo de recursos públicos.</span>
-          </li>
-          <li>
-            <strong>Gestión y Evaluación de Proyectos de Inversión Pública</strong>
-            <span>Experiencia en la estructuración, seguimiento y análisis de proyectos financiados con recursos públicos, evaluando su pertinencia técnica, ejecución presupuestal e impacto institucional.</span>
-          </li>
-          <li>
-            <strong>Análisis del Sector Minero-Energético</strong>
-            <span>Estudio y seguimiento fiscal y regulatorio de operaciones, regalías, contratación e impactos asociados a la industria de hidrocarburos, minería y transición energética.</span>
-          </li>
-        </ul>
-      </div>
 
-      <!-- Pestaña 3: Formación e Investigación -->
-      <div class="tab-panel" role="tabpanel" id="panel-formacion" aria-labelledby="tab-formacion" hidden>
-        <h2>Formación e Investigación</h2>
-        <p>
-          Su base académica se consolidó en la <strong>Universidad Nacional de Colombia</strong>, institución en la que cursó tanto su formación profesional como sus estudios de posgrado, combinando el rigor administrativo con el análisis sistémico del territorio y los recursos naturales.
-        </p>
-        <div class="pillar-list">
-          <div class="pillar-item">
-            <h3>Maestría en Medio Ambiente y Desarrollo</h3>
-            <p>Universidad Nacional de Colombia. Enfoque en economía ecológica, gobernanza ambiental, sostenibilidad y evaluación interdisciplinaria de conflictos y políticas de desarrollo.</p>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="timeline-tag">Vigilancia Fiscal</span>
+            <h3>Auditoría Gubernamental</h3>
+            <p>
+              Participo en procesos de auditoría financiera y de cumplimiento, analizando la correcta gestión de los recursos públicos, identificando riesgos institucionales y aportando criterios técnicos para fortalecer la transparencia y la mejora continua.
+            </p>
           </div>
-          <div class="pillar-item">
-            <h3>Pregrado en Administración de Empresas</h3>
-            <p>Universidad Nacional de Colombia. Formación en gestión organizacional, finanzas, estrategia, evaluación de proyectos y análisis económico.</p>
-          </div>
-        </div>
-        <p style="margin-top: 1.15rem;">
-          De manera complementaria, mantiene una agenda constante de investigación autodidacta y docencia en temas de riesgo (GRC), mercados financieros internacionales y ética de la inteligencia artificial, documentando su proceso en este jardín digital.
-        </p>
-      </div>
 
-      <!-- Pestaña 4: Principios y Enfoque -->
-      <div class="tab-panel" role="tabpanel" id="panel-principios" aria-labelledby="tab-principios" hidden>
-        <h2>Principios y Enfoque</h2>
-        <p>
-          Su método de trabajo e investigación se sostiene sobre tres criterios fundamentales que guían tanto su ejercicio profesional como las publicaciones de este espacio:
-        </p>
-        <div class="pillar-list">
-          <div class="pillar-item">
-            <h3>1. Rigor Analítico</h3>
-            <p>Descomponer problemas complejos en sus variables estructurales, diferenciando con claridad los datos verificables de las hipótesis o interpretaciones.</p>
+          <div class="timeline-item">
+            <span class="timeline-tag">Inversión Pública</span>
+            <h3>Gestión y Evaluación de Proyectos</h3>
+            <p>
+              Cuento con experiencia en la formulación, seguimiento y evaluación de proyectos de inversión pública, cuidando tanto su viabilidad técnica y financiera como el valor real que generan para la ciudadanía y el territorio.
+            </p>
           </div>
-          <div class="pillar-item">
-            <h3>2. Decisiones Basadas en Evidencia</h3>
-            <p>Priorizar fuentes primarias, trazabilidad documental y métricas auditables por encima de intuiciones aisladas o narrativas no contrastadas.</p>
-          </div>
-          <div class="pillar-item">
-            <h3>3. Aprendizaje Continuo</h3>
-            <p>Mantener una mentalidad abierta a nuevas disciplinas y herramientas tecnológicas, utilizando la escritura y la síntesis visual como mecanismos para consolidar el conocimiento.</p>
+
+          <div class="timeline-item">
+            <span class="timeline-tag">Análisis Estratégico</span>
+            <h3>Sector Minero-Energético</h3>
+            <p>
+              He profundizado en el análisis de dinámicas regulatorias, financieras y socioambientales del sector minero-energético, un área fascinante donde convergen el desarrollo económico, la sostenibilidad y la gobernanza de recursos naturales.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Sección Inferior: Selector de Intención y Ecosistema Digital -->
-    <section class="connect-grid" aria-label="Contacto y perfiles digitales">
-      <!-- Formulario de Contacto -->
-      <div class="panel-box">
-        <h2>Contacto Directo</h2>
-        <p class="panel-subtitle">
-          Seleccione el motivo de su mensaje para orientar adecuadamente la comunicación.
+    <!-- 3. Formación e Investigación -->
+    <section class="tab-panel" id="panel-formacion" role="tabpanel" aria-labelledby="tab-formacion">
+      <div class="card">
+        <h2>Formación Académica e Investigación</h2>
+        <p>
+          Mi casa académica ha sido la <strong>Universidad Nacional de Colombia</strong>, una etapa que marcó profundamente mi manera de pensar, cuestionar y dialogar con distintas disciplinas.
         </p>
 
-        <form id="contactForm">
-          <div class="form-group">
-            <label for="intentSelect">Motivo del contacto (Selector de intención)</label>
-            <select id="intentSelect" name="motivo" required>
-              <option value="Invitación académica o conferencia">Invitación académica o conferencia</option>
-              <option value="Consultoría / Proyectos">Consultoría / Proyectos</option>
-              <option value="Intercambio de ideas">Intercambio de ideas</option>
-              <option value="Otro">Otro</option>
-            </select>
-            <div class="intent-hint" id="intentHint">
-              Para ponencias, seminarios universitarios, paneles o publicaciones conjuntas.
-            </div>
+        <div class="grid-2" style="margin-top: 1rem;">
+          <div class="principle-card">
+            <span class="timeline-tag">Posgrado</span>
+            <h3>Maestría en Medio Ambiente y Desarrollo</h3>
+            <p>
+              Universidad Nacional de Colombia. Un espacio de investigación que me permitió ampliar la mirada sobre la relación entre economía, regulación, informalidad e ilegalidad, cumplimiento normativo y sostenibilidad territorial.
+            </p>
           </div>
 
-          <div class="form-group">
-            <label for="senderName">Nombre o institución</label>
-            <input type="text" id="senderName" name="nombre" placeholder="Ej. Ana Gómez / Universidad o Entidad" required>
+          <div class="principle-card">
+            <span class="timeline-tag">Pregrado</span>
+            <h3>Administración de Empresas</h3>
+            <p>
+              Universidad Nacional de Colombia. Las bases en gestión organizacional, finanzas, estrategia y análisis cuantitativo que hoy sostienen mi trabajo en el sector público y en mis proyectos personales.
+            </p>
           </div>
+        </div>
 
-          <div class="form-group">
-            <label for="senderEmail">Correo electrónico de respuesta</label>
-            <input type="email" id="senderEmail" name="email" placeholder="nombre@dominio.com" required>
-          </div>
-
-          <div class="form-group">
-            <label for="senderMessage">Mensaje</label>
-            <textarea id="senderMessage" name="mensaje" placeholder="Describa brevemente el contexto, tema o propuesta..." required></textarea>
-          </div>
-
-          <button type="submit" class="btn-submit">Preparar mensaje de contacto</button>
-
-          <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
-        </form>
+        <p style="margin-top: 1.25rem;">
+          Hoy sigo investigando por puro gusto y vocación —conectando lecturas sobre gobernanza algorítmica, marcos de riesgo (GRC/FAIR), mercados financieros e historia de las ideas—, compartiendo mis aprendizajes aquí en este <strong>Jardín Digital</strong>.
+        </p>
       </div>
+    </section>
 
-      <!-- Ecosistema Digital -->
-      <aside class="panel-box" aria-label="Ecosistema digital">
-        <h2>Ecosistema Digital</h2>
-        <p class="panel-subtitle">
-          Canales activos, repositorios y espacios de publicación profesional.
+    <!-- 4. Principios y Enfoque -->
+    <section class="tab-panel" id="panel-principios" role="tabpanel" aria-labelledby="tab-principios">
+      <div class="card">
+        <h2>Principios y Enfoque</h2>
+        <p>
+          Más allá de las herramientas o los cargos, estas tres ideas resumen cómo trabajo, cómo aprendo y qué valoro cuando colaboro con otras personas:
         </p>
 
-        <ul class="social-list">
-          <li>
-            <a href="https://www.linkedin.com/in/lbricenom/" class="social-link" target="_blank" rel="noopener noreferrer">
-              <div>
-                <span class="social-title">LinkedIn</span>
-                <span class="social-desc">Trayectoria profesional, redes institucionales y artículos</span>
+        <div class="grid-3" style="margin-top: 1rem;">
+          <div class="principle-card">
+            <h3>1. Rigor analítico</h3>
+            <p>
+              Cuidar la fuente, separar los hechos de las interpretaciones y no conformarse con respuestas rápidas o vistosas. La claridad empieza por entender bien el problema.
+            </p>
+          </div>
+
+          <div class="principle-card">
+            <h3>2. Decisiones basadas en evidencia</h3>
+            <p>
+              Las mejores decisiones nacen al combinar datos verificables, contexto real y criterio humano. La intuición ayuda a explorar, pero la evidencia valida el camino.
+            </p>
+          </div>
+
+          <div class="principle-card">
+            <h3>3. Aprendizaje continuo</h3>
+            <p>
+              Mantener mente de principiante frente a un mundo que cambia rápido. Equivocarse, corregir, documentar lo aprendido y compartirlo con buena actitud.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Contacto y Ecosistema Digital -->
+    <section class="tab-panel" id="panel-contacto" role="tabpanel" aria-labelledby="tab-contacto">
+      <div class="grid-2">
+        <!-- Formulario con selector de intención -->
+        <div class="card" style="margin-bottom: 0;">
+          <h2>¡Conversemos!</h2>
+          <p>
+            Si te interesa colaborar en un proyecto, intercambiar ideas sobre alguno de los temas del archivo o invitarme a una charla, elige el motivo y escríbeme.
+          </p>
+
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="motivo">Motivo del mensaje (Selector de intención)</label>
+              <select id="motivo" name="motivo" required>
+                <option value="" disabled selected>Selecciona una opción...</option>
+                <option value="academica">Invitación académica o conferencia</option>
+                <option value="consultoria">Consultoría / Proyectos</option>
+                <option value="ideas">Intercambio de ideas</option>
+                <option value="otro">Otro</option>
+              </select>
+              <span class="intent-hint" id="intentHint" aria-live="polite"></span>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="nombre">Tu nombre</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ej. Camila Gómez" required>
               </div>
-              <span class="social-arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://github.com/digitalgardenlbm/jardin-digital-lbm" class="social-link" target="_blank" rel="noopener noreferrer">
-              <div>
-                <span class="social-title">GitHub</span>
-                <span class="social-desc">Repositorios del jardín digital, flujos y prototipos</span>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="correo">Tu correo</label>
+                <input type="email" id="correo" name="correo" placeholder="nombre@ejemplo.com" required>
               </div>
-              <span class="social-arrow" aria-hidden="true">↗</span>
+            </div>
+
+            <div class="form-group" style="margin-top: 1rem;">
+              <label for="mensaje">Mensaje</label>
+              <textarea id="mensaje" name="mensaje" placeholder="Cuéntame un poco sobre tu idea, propuesta o pregunta..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary">Enviar mensaje</button>
+          </form>
+
+          <div id="formFeedback" class="form-feedback" role="status"></div>
+        </div>
+
+        <!-- Ecosistema digital -->
+        <div class="card" style="margin-bottom: 0; display: flex; flex-direction: column;">
+          <h2>Ecosistema Digital</h2>
+          <p>
+            Aquí puedes encontrar otros espacios donde comparto proyectos, lecturas y trayectoria profesional.
+          </p>
+
+          <div style="display: flex; flex-direction: column; gap: 0.9rem; margin-top: 0.5rem;">
+            <a href="https://www.linkedin.com/in/lbricenom/" target="_blank" rel="noopener noreferrer" class="eco-card">
+              <strong>LinkedIn</strong>
+              <span>Trayectoria profesional, experiencia en el sector público y red de contactos.</span>
+              <span class="eco-link-label">Visitar perfil →</span>
             </a>
-          </li>
-          <li>
-            <a href="index.html" class="social-link">
-              <div>
-                <span class="social-title">Jardín Digital (Archivo)</span>
-                <span class="social-desc">Índice completo de investigaciones, lecturas y análisis</span>
-              </div>
-              <span class="social-arrow" aria-hidden="true">→</span>
+
+            <a href="https://github.com/consultor-ia-optima" target="_blank" rel="noopener noreferrer" class="eco-card">
+              <strong>GitHub</strong>
+              <span>Repositorios de este Jardín Digital, código abierto y experimentos con IA.</span>
+              <span class="eco-link-label">Ver repositorios →</span>
             </a>
-          </li>
-        </ul>
-      </aside>
+
+            <a href="index.html" class="eco-card">
+              <strong>Jardín Digital (Archivo)</strong>
+              <span>Publicaciones interactivas sobre IA, Control Fiscal y GRC, Finanzas, Mentalidad e Historia.</span>
+              <span class="eco-link-label">Explorar índice →</span>
+            </a>
+
+            <a href="mailto:digitalgardenlbm@gmail.com" class="eco-card">
+              <strong>Correo directo</strong>
+              <span>digitalgardenlbm@gmail.com</span>
+              <span class="eco-link-label">Escribir correo →</span>
+            </a>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer>
-    <span>Curaduría y contenidos: Leonardo Briceño Moreno · Actualizado en diciembre de 2026</span>
-    <span>Estructura web asistida por IA bajo revisión humana.</span>
+    <span>Curaduría y dirección editorial: Leonardo Briceño Moreno · Actualizado en diciembre de 2026</span>
+    <span><a href="index.html">← Volver al Índice</a> · Diseño asistido por IA bajo revisión humana.</span>
   </footer>
 </div>
 
 <script>
-  // Gestión accesible de pestañas (clic y navegación por teclado)
-  const tabs = document.querySelectorAll('[role="tab"]');
-  const panels = document.querySelectorAll('[role="tabpanel"]');
+  // Gestión de pestañas con soporte de teclado
+  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+  const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
 
   function activateTab(selectedTab) {
     tabs.forEach(tab => {
       const isSelected = tab === selectedTab;
-      tab.setAttribute('aria-selected', isSelected);
+      tab.setAttribute('aria-selected', String(isSelected));
       tab.setAttribute('tabindex', isSelected ? '0' : '-1');
     });
 
     panels.forEach(panel => {
-      const isTarget = panel.id === selectedTab.getAttribute('aria-controls');
-      panel.hidden = !isTarget;
-      panel.classList.toggle('active', isTarget);
+      const targetId = selectedTab.getAttribute('aria-controls');
+      panel.classList.toggle('active', panel.id === targetId);
     });
   }
 
@@ -667,61 +698,49 @@
     tab.addEventListener('click', () => activateTab(tab));
 
     tab.addEventListener('keydown', (e) => {
-      let targetIndex = null;
-      if (e.key === 'ArrowRight') {
-        targetIndex = (index + 1) % tabs.length;
-      } else if (e.key === 'ArrowLeft') {
-        targetIndex = (index - 1 + tabs.length) % tabs.length;
-      }
-      if (targetIndex !== null) {
-        tabs[targetIndex].focus();
-        activateTab(tabs[targetIndex]);
+      let newIndex = index;
+      if (e.key === 'ArrowRight') newIndex = (index + 1) % tabs.length;
+      if (e.key === 'ArrowLeft') newIndex = (index - 1 + tabs.length) % tabs.length;
+      if (newIndex !== index) {
+        e.preventDefault();
+        tabs[newIndex].focus();
+        activateTab(tabs[newIndex]);
       }
     });
   });
 
-  // Guía contextual según el selector de intención
-  const intentSelect = document.getElementById('intentSelect');
+  // Mensaje contextual según el motivo elegido en el formulario
+  const motivoSelect = document.getElementById('motivo');
   const intentHint = document.getElementById('intentHint');
-  const intentDescriptions = {
-    "Invitación académica o conferencia": "Para ponencias, seminarios universitarios, paneles o publicaciones conjuntas.",
-    "Consultoría / Proyectos": "Para asesoría técnica en gestión pública, riesgos (GRC), sostenibilidad o análisis de datos.",
-    "Intercambio de ideas": "Para comentar alguna investigación del jardín digital, recomendar lecturas o debatir enfoques.",
-    "Otro": "Para consultas generales o propuestas que no encajen en las categorías anteriores."
+
+  const HINTS = {
+    academica: '¡Qué buena noticia! Cuéntame el tema, la fecha tentativa y el perfil del público.',
+    consultoria: 'Genial. Comparte brevemente el alcance del proyecto o el reto que quieres abordar.',
+    ideas: 'Me encanta conversar sobre estos temas. Escribe qué lectura o inquietud te trajo por aquí.',
+    otro: 'Sin problema, cuéntame en qué puedo ayudarte o sobre qué te gustaría conversar.'
   };
 
-  intentSelect.addEventListener('change', (e) => {
-    intentHint.textContent = intentDescriptions[e.target.value] || "";
+  motivoSelect.addEventListener('change', (e) => {
+    intentHint.textContent = HINTS[e.target.value] || '';
   });
 
-  // Manejo del formulario compatible con sitios estáticos (genera enlace mailto con asunto estructurado)
+  // Envío simulado (listo para conectar con Formspree, Web3Forms o mailto)
   const contactForm = document.getElementById('contactForm');
   const formFeedback = document.getElementById('formFeedback');
-  const DESTINO_EMAIL = "digitalgardenlbm@gmail.com";
 
   contactForm.addEventListener('submit', (e) => {
     e.preventDefault();
+    const nombre = document.getElementById('nombre').value.trim();
+    const motivoTexto = motivoSelect.options[motivoSelect.selectedIndex].text;
+    const correo = document.getElementById('correo').value.trim();
 
-    const motivo = intentSelect.value;
-    const nombre = document.getElementById('senderName').value.trim();
-    const email = document.getElementById('senderEmail').value.trim();
-    const mensaje = document.getElementById('senderMessage').value.trim();
-
-    const subject = encodeURIComponent(`[${motivo}] Contacto web - ${nombre}`);
-    const body = encodeURIComponent(
-      `Motivo: ${motivo}\nNombre / Institución: ${nombre}\nCorreo de contacto: ${email}\n\nMensaje:\n${mensaje}`
-    );
-
-    const mailtoUrl = `mailto:${DESTINO_EMAIL}?subject=${subject}&body=${body}`;
-
-    formFeedback.style.display = 'block';
     formFeedback.innerHTML = `
-      <strong>Mensaje preparado bajo la categoría "${motivo}".</strong><br>
-      Se abrirá su cliente de correo predeterminado. Si no se abre automáticamente, haga clic 
-      <a href="${mailtoUrl}" style="color: var(--accent); font-weight: 600;">aquí para enviarlo</a>.
+      <strong>¡Gracias por escribir, ${nombre}!</strong> Tu mensaje bajo la categoría <em>"${motivoTexto}"</em> quedó listo para enviarse desde tu correo (${correo}).
+      <br><small>Nota técnica: para recibir envíos reales en Cloudflare Pages sin servidor, conecta este formulario a un servicio gratuito como Formspree o Web3Forms.</small>
     `;
-
-    window.location.href = mailtoUrl;
+    formFeedback.classList.add('visible');
+    contactForm.reset();
+    intentHint.textContent = '';
   });
 </script>
 
